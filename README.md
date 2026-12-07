@@ -2,6 +2,29 @@
 
 Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk mengelola operasional harian klinik dan layanan pasien secara terpadu — mulai dari pelacakan prospek Kanban, profil pasien 360°, antrean tugas *follow-up*, penjadwalan janji temu, katalog layanan, analitik *funnel*, hingga manajemen faktur keuangan.
 
+![Tampilan Utama Dasbor Nadi Clinic CRM](./docs/images/01-dasbor.png)
+
+---
+
+## Tampilan Web
+
+| Pipeline CRM (Kanban 5 Tahap) | Modal Profil Prospek 360° |
+| :---: | :---: |
+| ![Pipeline CRM Kanban](./docs/images/02-pipeline-kanban.png) | ![Modal Profil Prospek 360°](./docs/images/03-profil-360.png) |
+
+| Direktori Pasien & Kontak 360° | Keuangan & Riwayat Faktur |
+| :---: | :---: |
+| ![Direktori Pasien & Kontak](./docs/images/04-pasien-kontak.png) | ![Keuangan & Riwayat Faktur](./docs/images/05-keuangan.png) |
+
+<details>
+<summary>Lihat Tampilan Responsif Mobile (390px)</summary>
+
+<p align="center">
+  <img src="./docs/images/06-mobile-dasbor.png" alt="Tampilan Responsif Mobile Nadi Dasbor Klinik" width="360" />
+</p>
+
+</details>
+
 ---
 
 ## Highlight Tampilan & UX
@@ -103,6 +126,8 @@ Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk meng
 ├── CONTRIBUTING.md             # Panduan kontribusi & konvensi kode
 ├── LICENSE                     # Lisensi MIT
 ├── README.md                   # Dokumentasi aplikasi
+├── docs/
+│   └── images/                 # Tangkapan layar tampilan web untuk dokumentasi
 └── src/
     ├── main.jsx                # Mount root React ke DOM
     ├── App.jsx                 # Shell aplikasi, state CRM, filter & pencarian global
