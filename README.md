@@ -1,5 +1,14 @@
 # Nadi Dasbor Klinik (Nadi Clinic CRM)
 
+<p>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.1.1-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19.1.1" /></a>
+  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-6.4.1-20232A?style=for-the-badge&logo=vite&logoColor=646CFF" alt="Vite 6.4.1" /></a>
+  <a href="https://lucide.dev/"><img src="https://img.shields.io/badge/Lucide_React-1.88.0-20232A?style=for-the-badge&logo=lucide&logoColor=F56565" alt="Lucide React" /></a>
+  <a href="https://developer.mozilla.org/docs/Web/CSS"><img src="https://img.shields.io/badge/CSS-Native_CSS-20232A?style=for-the-badge&logo=css&logoColor=38BDF8" alt="Native CSS" /></a>
+  <a href="https://developer.mozilla.org/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-ES_Modules-20232A?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript ES Modules" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-dcfc81?style=for-the-badge" alt="MIT License" /></a>
+</p>
+
 Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk mengelola operasional harian klinik dan layanan pasien secara terpadu — mulai dari pelacakan prospek Kanban, profil pasien 360°, antrean tugas *follow-up*, penjadwalan janji temu, katalog layanan, analitik *funnel*, hingga manajemen faktur keuangan.
 
 ![Tampilan Utama Dasbor Nadi Clinic CRM](./docs/images/01-dasbor.png)
@@ -109,10 +118,13 @@ Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk meng
 
 ## Tech Stack & Dependensi
 
-- **Framework UI**: [React](https://react.dev/) `19.1.1` & `react-dom` `19.1.1`
-- **Build Tool & Dev Server**: [Vite](https://vite.dev/) `^6.4.1`
-- **Ikon**: [lucide-react](https://lucide.dev/) `^1.88.0`
-- **Styling**: Native CSS (`src/styles/main.css`) dengan CSS Custom Properties, CSS Grid & Flexbox, tanpa dependensi CSS framework eksternal.
+| Teknologi / Library | Versi | Peran |
+| :--- | :--- | :--- |
+| ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) **React & React DOM** | `19.1.1` | Framework UI & manajemen state komponen |
+| ![Vite](https://img.shields.io/badge/Vite-20232A?style=flat-square&logo=vite&logoColor=646CFF) **Vite** | `^6.4.1` | Build tool & server pengembangan cepat |
+| ![Lucide React](https://img.shields.io/badge/Lucide_React-20232A?style=flat-square&logo=lucide&logoColor=F56565) **lucide-react** | `^1.88.0` | Library ikon vektor konsisten (`src/components/Icon.jsx`) |
+| ![Native CSS](https://img.shields.io/badge/CSS-20232A?style=flat-square&logo=css&logoColor=38BDF8) **Native CSS** | `ES / CSS3` | Styling full-screen dark theme (`src/styles/main.css`) dengan CSS Custom Properties, Grid & Flexbox |
+| ![JavaScript](https://img.shields.io/badge/JavaScript-20232A?style=flat-square&logo=javascript&logoColor=F7DF1E) **ES Modules & localStorage** | `ESM` | Persistensi data lokal (`useLocalStorage`) tanpa backend eksternal |
 
 ---
 
