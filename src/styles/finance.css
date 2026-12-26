@@ -1,0 +1,700 @@
+.finTop {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 12px;
+}
+
+.finCard {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid #ffffff0f;
+  border-radius: var(--radius-card);
+}
+
+.finLabel {
+  display: block;
+  color: #d4d7e0;
+  font-size: 13px;
+}
+
+.finMoney {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 350;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.finMoney small {
+  margin-right: 4px;
+  color: #9a9eac;
+  font-size: 0.68em;
+}
+
+.finMoney small.unit {
+  margin: 0 0 0 5px;
+}
+
+.finStats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Paid share per invoice date */
+.finTimeline {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.finDay {
+  min-width: 0;
+}
+
+.finDayHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #d4d7e0;
+  font-size: 12.5px;
+}
+
+.finDayHead span:last-child {
+  color: var(--muted);
+}
+
+.finTrack {
+  height: 8px;
+  margin: 8px 0 12px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #3d4049;
+}
+
+.finTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: repeating-linear-gradient(125deg, #96ff05 0 6px, #74cc00 6px 9px);
+}
+
+.avatarStack {
+  display: flex;
+}
+
+.avatarStack .initials + .initials {
+  margin-left: -10px;
+}
+
+.initials {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #1b1d29;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Payment method cards */
+.finMethods {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 0;
+}
+
+.finMethodRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.finMethod {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  height: 76px;
+  padding: 12px;
+  border: 1px solid #ffffff14;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: #2b2b35;
+  text-align: left;
+  font-size: 12px;
+  transition: height 0.2s ease, background-color 0.16s;
+}
+
+.finMethod:hover {
+  background: #3c3c46;
+}
+
+.finMethod b {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finMethod.lit {
+  height: 94px;
+  border-color: transparent;
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.whiteBtn {
+  align-self: center;
+  flex-shrink: 0;
+  height: 40px;
+  margin-left: 6px;
+  padding: 0 16px;
+  border-radius: 99px;
+  background: #fff;
+  color: #1b1d29;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.whiteBtn:hover {
+  background: #e3e5ec;
+}
+
+/* Filters */
+.finFilters {
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+}
+
+.finFilterTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-right: 10px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.finFilterTitle b {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  background: #fff;
+  color: #1b1d29;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.finFilterTitle button {
+  min-height: 40px;
+  color: var(--lime);
+  font-size: 13px;
+}
+
+.finField {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  border: 1px solid #ffffff12;
+  border-radius: 99px;
+  background: #22222c;
+}
+
+.finField:focus-within {
+  border-color: var(--lime);
+}
+
+.finField select,
+.finField input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 34px 0 14px;
+  border: 0;
+  outline: 0;
+  border-radius: 99px;
+  appearance: none;
+  background: none;
+  color: #e6e8ee;
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+.finField input::placeholder {
+  color: var(--muted);
+}
+
+.finField svg {
+  position: absolute;
+  right: 15px;
+  pointer-events: none;
+}
+
+/* White sheet with notched tabs */
+.sheet {
+  position: relative;
+  padding: 12px;
+  border-radius: var(--radius-sheet);
+  background: var(--sheet);
+  color: var(--sheet-ink);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 12px;
+}
+
+.sheetHead h2 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.sheetTabs {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  padding: 0 10px 10px;
+  border-radius: 0 0 28px 28px;
+  background: var(--bg);
+  transform: translateX(-50%);
+}
+
+.sheetTabs::before,
+.sheetTabs::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.sheetTabs::before {
+  right: calc(100% - 1px);
+  background: radial-gradient(circle at 0 100%, transparent 17.5px, var(--bg) 18px);
+}
+
+.sheetTabs::after {
+  left: calc(100% - 1px);
+  background: radial-gradient(circle at 100% 100%, transparent 17.5px, var(--bg) 18px);
+}
+
+.sheetTabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px 0 16px;
+  border-radius: 99px;
+  background: #22222c;
+  color: #fff;
+  font-size: 13.5px;
+}
+
+.sheetTabs button:hover {
+  background: #3c3c46;
+}
+
+.sheetTabs button b {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  background: #ffffff14;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sheetTabs button.active {
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.sheetTabs button.active b {
+  background: var(--lime-ink);
+  color: #fff;
+}
+
+.sheetBody {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.55fr) 1fr;
+  gap: 12px;
+}
+
+.invList {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  max-height: 440px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.invRow {
+  display: grid;
+  grid-template-columns: 38px minmax(76px, 1fr) auto minmax(92px, auto);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 99px;
+  color: var(--sheet-ink);
+  text-align: left;
+}
+
+.invRow:hover {
+  background: var(--sheet-soft);
+}
+
+.invRow:focus-visible {
+  outline-color: #3f7a00;
+  outline-offset: -2px;
+}
+
+.invRow strong,
+.invRow small {
+  display: block;
+  white-space: nowrap;
+}
+
+.invRow strong {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.invRow small {
+  color: var(--sheet-muted);
+  font-size: 12px;
+}
+
+.invAmount {
+  font-size: 16px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheetEmpty {
+  padding: 36px 16px;
+  color: var(--sheet-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Dark invoice detail */
+.invDetail {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px 14px 14px;
+  border-radius: 24px;
+  background: #22222c;
+  color: #fff;
+}
+
+.invDetailTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 8px;
+}
+
+.invDetailTop span.finLabel {
+  margin-bottom: 6px;
+}
+
+.invNumber {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 350;
+}
+
+.invDetail .status {
+  background: #96ff051f;
+  color: #c4ff70;
+}
+
+.invDetail .status.pending {
+  background: #ffd47922;
+  color: #ffd479;
+}
+
+.invService {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.invPerson {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.invTiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.invTile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 104px;
+  padding: 14px;
+  border: 1px solid #ffffff0f;
+  border-radius: 18px;
+  background: #2b2b35;
+  font-size: 16px;
+}
+
+.invTile small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+button.invTile {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: repeating-linear-gradient(125deg, #22222c 0 7px, #2a2a34 7px 9px);
+  font-size: 12.5px;
+}
+
+button.invTile:hover {
+  border-color: var(--lime);
+}
+
+.invFoot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  padding: 12px 12px 12px 18px;
+  border-radius: 28px;
+  background: #3c3c46;
+}
+
+.invFoot .finMoney {
+  margin-top: 2px;
+  font-size: 21px;
+}
+
+.invFoot .primary {
+  height: 44px;
+  margin-left: auto;
+  padding: 0 22px;
+}
+
+.invPaid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding-right: 10px;
+  color: #c4ff70;
+  font-size: 13.5px;
+}
+
+@media (min-width: 761px) {
+  .invRow.selected {
+    background: #282834;
+    color: #fff;
+  }
+
+  .invRow.selected small {
+    color: #b9bcc8;
+  }
+
+  .invRow.selected .status {
+    background: #fff;
+    color: #1b1d29;
+  }
+}
+
+@media (max-width: 1180px) {
+  .sheetBody {
+    grid-template-columns: 1fr;
+  }
+
+  .invList {
+    max-height: none;
+  }
+}
+
+@media (max-width: 1039px) {
+  .finTop {
+    grid-template-columns: 1fr;
+  }
+
+  .finFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .finFilterTitle {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Below this width a row opens the detail modal instead of the side panel */
+@media (max-width: 760px) {
+  .invDetail {
+    display: none;
+  }
+
+  .invList {
+    max-height: none;
+  }
+
+  .sheetTabs {
+    position: static;
+    width: max-content;
+    max-width: 100%;
+    margin: -12px auto 0;
+    transform: none;
+    position: relative;
+    left: auto;
+  }
+
+  .sheetHead {
+    height: 52px;
+  }
+}
+
+@media (max-width: 560px) {
+  .finCard {
+    padding: 18px;
+  }
+
+  .finMethods {
+    padding-bottom: 0;
+  }
+
+  .finStats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .finStats > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .finTimeline {
+    margin-top: 22px;
+  }
+
+  .finDayHead span:last-child {
+    display: none;
+  }
+
+  .finMethodRow {
+    flex-wrap: wrap;
+  }
+
+  .whiteBtn {
+    order: -1;
+    width: 100%;
+    height: 44px;
+    margin: 0 0 6px;
+  }
+
+  .finField {
+    height: 44px;
+  }
+
+  .finField select,
+  .finField input {
+    font-size: 16px;
+  }
+
+  .sheetTabs {
+    gap: 4px;
+    padding: 0 6px 8px;
+  }
+
+  .sheetTabs button {
+    height: 44px;
+    padding: 0 6px 0 12px;
+    font-size: 13px;
+  }
+
+  .invRow {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    border-radius: 18px;
+    background: var(--sheet-soft);
+    padding: 10px 14px 10px 10px;
+  }
+
+  .invRow .status {
+    grid-row: 2;
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .invRow .initials,
+  .invRow .invWho {
+    grid-row: 1 / 3;
+  }
+
+  .invRow .invAmount {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 359px) {
+  .finStats,
+  .finFilters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finMethod {
+    padding: 10px 8px;
+  }
+
+  .sheetTabs button {
+    gap: 5px;
+    padding: 0 5px 0 9px;
+    font-size: 12px;
+  }
+}
+
+/* The notch corners may reach past the sheet edge on narrow screens */
+@media (max-width: 560px) {
+  .sheet {
+    overflow: clip;
+  }
+}

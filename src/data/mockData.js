@@ -6,15 +6,15 @@
  * 3. Tambahkan renderer halaman di App.jsx
  */
 export const NAV_ITEMS = [
-  { id: 'Dasbor', label: 'Dasbor', icon: 'home', group: 'main' },
-  { id: 'Pipeline', label: 'Pipeline CRM', icon: 'kanban', group: 'main' },
-  { id: 'Pasien', label: 'Pasien & Kontak', icon: 'users', group: 'main' },
-  { id: 'Follow-up', label: 'Tugas Follow-up', icon: 'checkSquare', group: 'main' },
-  { id: 'Janji Temu', label: 'Janji Temu', icon: 'calendar', group: 'main' },
-  { id: 'Layanan', label: 'Layanan', icon: 'layers', group: 'main' },
-  { id: 'Analitik', label: 'Analitik', icon: 'chart', group: 'main' },
-  { id: 'Keuangan', label: 'Keuangan', icon: 'money', group: 'main' },
-  { id: 'Tim', label: 'Tim & Dokter', icon: 'phone', group: 'foot' },
+  { id: 'Dasbor', label: 'Dasbor', icon: 'home', group: 'main', top: 'text' },
+  { id: 'Pipeline', label: 'Pipeline CRM', icon: 'kanban', group: 'main', top: 'text', short: 'Pipeline' },
+  { id: 'Pasien', label: 'Pasien & Kontak', icon: 'users', group: 'main', top: 'text', short: 'Pasien' },
+  { id: 'Follow-up', label: 'Tugas Follow-up', icon: 'checkSquare', group: 'main', top: 'icon' },
+  { id: 'Janji Temu', label: 'Janji Temu', icon: 'calendar', group: 'main', top: 'text' },
+  { id: 'Layanan', label: 'Layanan', icon: 'layers', group: 'main', top: 'icon' },
+  { id: 'Analitik', label: 'Analitik', icon: 'chart', group: 'main', top: 'icon' },
+  { id: 'Keuangan', label: 'Keuangan', icon: 'money', group: 'main', top: 'text' },
+  { id: 'Tim', label: 'Tim & Dokter', icon: 'phone', group: 'foot', top: 'icon' },
   { id: 'Pengaturan', label: 'Pengaturan', icon: 'settings', group: 'foot' },
 ];
 
@@ -23,15 +23,15 @@ export const SERVICES = ['Semua layanan', 'Klinik umum', 'Klinik gigi', 'Klinik 
 export const PERIODS = ['Bulan ini', 'Bulan lalu', '7 hari terakhir'];
 
 export const PIPELINE_STAGES = [
-  { id: 'baru', label: 'Prospek Baru', accent: '#dcfc81' },
-  { id: 'dihubungi', label: 'Dihubungi', accent: '#9981fb' },
-  { id: 'terjadwal', label: 'Terjadwal', accent: '#75c964' },
-  { id: 'konsultasi', label: 'Konsultasi', accent: '#ffae77' },
-  { id: 'pasien', label: 'Pasien Aktif', accent: '#6dd5ed' },
+  { id: 'baru', label: 'Prospek Baru', accent: '#5fae00' },
+  { id: 'dihubungi', label: 'Dihubungi', accent: '#3987e5' },
+  { id: 'terjadwal', label: 'Terjadwal', accent: '#d95926' },
+  { id: 'konsultasi', label: 'Konsultasi', accent: '#9085e9' },
+  { id: 'pasien', label: 'Pasien Aktif', accent: '#c98500' },
 ];
 
 export const CHANNELS = ['Langsung', 'Facebook', 'Pencarian organik', 'Instagram', 'Iklan pencarian'];
-export const CHANNEL_COLORS = ['#c1e777', '#ff9c59', '#a4f20d', '#f6ed56', '#9b83fc'];
+export const CHANNEL_COLORS = ['#5fae00', '#3987e5', '#d95926', '#9085e9', '#c98500'];
 export const CHANNEL_SHARES = [36, 27, 16, 7, 14];
 
 export const KPI_METRICS = [

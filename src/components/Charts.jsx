@@ -3,8 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { CHANNELS, CHANNEL_COLORS, CHANNEL_SHARES } from '../data/mockData';
 import { formatNumber } from '../utils/format';
 
-export const lime = '#dbfc80';
-export const violet = '#9b83fc';
+export const lime = '#96ff05';
 export const days = ['Sab', 'Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum'];
 
 export function Spark({ i = 0, color = lime }) {
@@ -32,14 +31,14 @@ export function Mini({ index }) {
   if (index === 2) {
     return (
       <svg className="mini" viewBox="0 0 100 73" aria-hidden="true">
-        <rect x="64" y="7" width="20" height="62" rx="6" fill="#d5fa80" opacity=".14" />
+        <rect x="64" y="7" width="20" height="62" rx="6" fill="#96ff05" opacity=".14" />
         <path d="M2 58 20 51 46 59 76 36 99 33" stroke={lime} fill="none" strokeWidth="2" />
         {[
           [20, 51],
           [46, 59],
           [76, 36],
         ].map(([x, y]) => (
-          <circle key={x} cx={x} cy={y} r="3" fill={lime} stroke="#303031" />
+          <circle key={x} cx={x} cy={y} r="3" fill={lime} stroke="#1b1d29" />
         ))}
         <path d="M76 13V70" stroke={lime} strokeDasharray="3 3" opacity=".6" />
       </svg>
@@ -183,7 +182,7 @@ export function Donut({ scale, detail }) {
                 key={i}
                 d={seg(a, start)}
                 fill={CHANNEL_COLORS[i]}
-                stroke="#333332"
+                stroke="#1f222e"
                 strokeWidth="4"
                 strokeLinejoin="round"
                 opacity={sel === null || sel === i ? 1 : 0.48}

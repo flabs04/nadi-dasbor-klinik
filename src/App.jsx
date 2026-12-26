@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Icon } from './components/Icon';
-import { Spark, Heat, Leads, Donut, Reasons, lime, violet } from './components/Charts';
+import { Spark, Heat, Leads, Donut, Reasons, lime } from './components/Charts';
 import { Modal } from './components/Modal';
 import { DashboardPage } from './pages/DashboardPage';
 import { PipelinePage } from './pages/PipelinePage';
@@ -77,7 +77,7 @@ export function App() {
     const onOutside = (e) => {
       if (!e.target.closest('[data-pop]')) setActivePopover('');
     };
-    const mq = window.matchMedia('(min-width: 641px)');
+    const mq = window.matchMedia('(min-width: 1040px)');
     const onBp = (e) => {
       if (e.matches) setSideOpen(false);
     };
@@ -276,7 +276,7 @@ export function App() {
                 {ag.name} {Math.round(ag.score * (0.8 + 0.2 * scale))}%
               </small>
             </span>
-            <Spark i={idx} color={[lime, violet, '#ffae77'][idx]} />
+            <Spark i={idx} color={[lime, '#ffffff', '#3987e5'][idx]} />
           </button>
         ))}
       </div>,
@@ -434,6 +434,8 @@ export function App() {
           <FinancePage
             invoices={invoices}
             product={product}
+            onChangeProduct={setProduct}
+            onMarkPaid={handleMarkInvoicePaid}
             onOpenInvoice={(inv) =>
               setModal({
                 title: `Rincian Faktur ${inv.id}`,
@@ -483,7 +485,6 @@ export function App() {
       key={item.id}
       aria-label={item.label}
       aria-current={page === item.id ? 'page' : undefined}
-      data-tip={item.label}
       className={'navbtn ' + (item.id === page ? 'active' : '')}
       onClick={() => goPage(item.id)}
     >
@@ -492,9 +493,22 @@ export function App() {
     </button>
   );
 
+  const renderNavCircle = (item, extra = '') => (
+    <button
+      key={item.id}
+      title={item.label}
+      aria-label={item.label}
+      aria-current={page === item.id ? 'page' : undefined}
+      className={`circle ${page === item.id ? 'active' : ''} ${extra}`}
+      onClick={() => goPage(item.id)}
+    >
+      <Icon name={item.icon} size={16} />
+    </button>
+  );
+
   const currentNav = NAV_ITEMS.find((n) => n.id === page);
   const currentLead = modal?.leadId ? leads.find((l) => l.id === modal.leadId) : null;
-  const showServiceFilter = ['Dasbor', 'Pipeline', 'Pasien', 'Janji Temu', 'Analitik', 'Keuangan'].includes(page);
+  const showServiceFilter = ['Dasbor', 'Pipeline', 'Pasien', 'Janji Temu', 'Analitik'].includes(page);
   const showPeriodFilter = ['Dasbor', 'Analitik'].includes(page);
 
   return (
@@ -506,7 +520,8 @@ export function App() {
           title="Nadi · Sistem CRM Klinik"
           onClick={() => goPage('Dasbor')}
         >
-          <Icon name="bolt" size={30} />
+          <Icon name="bolt" size={26} />
+          <span>Nadi</span>
         </button>
 
         <button
@@ -518,42 +533,24 @@ export function App() {
           <Icon name="menu" size={18} />
         </button>
 
-        <div className="searchwrap" data-pop="">
-          <Icon name="search" size={15} />
-          <input
-            ref={searchRef}
-            value={query}
-            placeholder="Cari prospek, pasien, halaman... (Ctrl+K)"
-            aria-label="Cari halaman, prospek, atau pasien"
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setActivePopover('cari');
-            }}
-            onFocus={() => setActivePopover('cari')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && globalResults[0]) {
-                globalResults[0].act();
-                setActivePopover('');
-              }
-            }}
-          />
-          {activePopover === 'cari' && (
-            <div className="popup searchresults">
-              {globalResults.map((x) => (
-                <button
-                  key={x.name}
-                  onClick={() => {
-                    x.act();
-                    setActivePopover('');
-                  }}
-                >
-                  {x.name}
-                </button>
-              ))}
-              {!globalResults.length && <small>Tidak ada hasil.</small>}
-            </div>
-          )}
-        </div>
+        <nav className="topnav" aria-label="Navigasi utama">
+          <div className="navCapsule">
+            <i>
+              <Icon name={currentNav?.icon} size={17} />
+            </i>
+            {NAV_ITEMS.filter((n) => n.top === 'text').map((n) => (
+              <button
+                key={n.id}
+                className={page === n.id ? 'active' : ''}
+                aria-current={page === n.id ? 'page' : undefined}
+                onClick={() => goPage(n.id)}
+              >
+                {n.short || n.label}
+              </button>
+            ))}
+          </div>
+          <div className="navIcons">{NAV_ITEMS.filter((n) => n.top === 'icon').map((n) => renderNavCircle(n))}</div>
+        </nav>
 
         <div className="headTools">
           <button
@@ -575,6 +572,7 @@ export function App() {
           >
             <Icon name="bell" size={16} />
           </button>
+          {renderNavCircle(NAV_ITEMS.find((n) => n.id === 'Pengaturan'), 'settingsBtn')}
           <button
             className="avatar"
             aria-label="Profil pengguna"
@@ -609,7 +607,7 @@ export function App() {
         <button aria-label="Tutup navigasi" className="navshade" onClick={() => setSideOpen(false)} />
       )}
 
-      <nav className={'rail ' + (sideOpen ? 'shown' : '')} aria-label="Navigasi utama">
+      <nav className={'rail ' + (sideOpen ? 'shown' : '')} aria-label="Navigasi seluler">
         <div className="railHead">
           <span className="railBrand">
             <Icon name="bolt" size={20} />
@@ -630,15 +628,57 @@ export function App() {
       <main>
         <div className="titlebar">
           <div className="titleGroup">
+            {page !== 'Dasbor' && (
+              <button className="circle" aria-label="Kembali ke Dasbor" onClick={() => goPage('Dasbor')}>
+                <Icon name="arrowLeft" size={17} />
+              </button>
+            )}
             <h1>{currentNav?.label || page}</h1>
-            <span className="workspaceTag">Nadi Clinic CRM</span>
           </div>
-          {(showServiceFilter || showPeriodFilter) && (
-            <div className="filters">
-              {showServiceFilter && renderDropdown('layanan', product, SERVICES, setProduct, 'layers')}
-              {showPeriodFilter && renderDropdown('period', period, PERIODS, setPeriod)}
+          <div className="titleTools">
+            <div className="searchwrap" data-pop="">
+              <Icon name="search" size={15} />
+              <input
+                ref={searchRef}
+                value={query}
+                placeholder="Cari pasien, halaman (Ctrl+K)"
+                aria-label="Cari halaman, prospek, atau pasien"
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActivePopover('cari');
+                }}
+                onFocus={() => setActivePopover('cari')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && globalResults[0]) {
+                    globalResults[0].act();
+                    setActivePopover('');
+                  }
+                }}
+              />
+              {activePopover === 'cari' && (
+                <div className="popup searchresults">
+                  {globalResults.map((x) => (
+                    <button
+                      key={x.name}
+                      onClick={() => {
+                        x.act();
+                        setActivePopover('');
+                      }}
+                    >
+                      {x.name}
+                    </button>
+                  ))}
+                  {!globalResults.length && <small>Tidak ada hasil.</small>}
+                </div>
+              )}
             </div>
-          )}
+            {(showServiceFilter || showPeriodFilter) && (
+              <div className="filters">
+                {showServiceFilter && renderDropdown('layanan', product, SERVICES, setProduct, 'layers')}
+                {showPeriodFilter && renderDropdown('period', period, PERIODS, setPeriod)}
+              </div>
+            )}
+          </div>
         </div>
         <div key={page} className="page">
           {renderPage()}
