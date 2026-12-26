@@ -6,7 +6,7 @@
   <a href="https://lucide.dev/"><img src="https://img.shields.io/badge/Lucide_React-1.88.0-20232A?style=for-the-badge&logo=lucide&logoColor=F56565" alt="Lucide React" /></a>
   <a href="https://developer.mozilla.org/docs/Web/CSS"><img src="https://img.shields.io/badge/CSS-Native_CSS-20232A?style=for-the-badge&logo=css&logoColor=38BDF8" alt="Native CSS" /></a>
   <a href="https://developer.mozilla.org/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-ES_Modules-20232A?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript ES Modules" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-dcfc81?style=for-the-badge" alt="MIT License" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-96ff05?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk mengelola operasional harian klinik dan layanan pasien secara terpadu — mulai dari pelacakan prospek Kanban, profil pasien 360°, antrean tugas *follow-up*, penjadwalan janji temu, katalog layanan, analitik *funnel*, hingga manajemen faktur keuangan.
@@ -38,8 +38,8 @@ Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk meng
 
 ## Highlight Tampilan & UX
 
-- **Full-Screen Dark Theme (`#202020`)**: Antarmuka mode gelap dengan kontras tinggi, warna aksen lime (`#dcfc81` / `--lime`) dan ungu (`#9981fb` / `--pur`), tipografi `DM Sans`, serta scrollbar kustom ramping.
-- **Responsif Desktop, Tablet & Mobile**: Tata letak adaptif penuh dari layar lebar hingga mobile (`360px`–`1920px+`). Navigasi *rail* desktop otomatis berubah menjadi *drawer* geser di layar kecil, dan tabel data (`DataTable`) otomatis berubah menjadi daftar kartu bertumpuk.
+- **Tema Navy & Neon Lime**: Latar gradien navy (`#303d50` → `#0b0e17`), kartu gelap berpadu panel putih, warna aksen lime (`#96ff05` / `--lime`), tipografi `Outfit` (dimuat lokal), serta scrollbar kustom ramping.
+- **Responsif Desktop, Tablet & Mobile**: Tata letak adaptif penuh dari layar lebar hingga mobile (`360px`–`1920px+`). Navigasi kapsul di bagian atas otomatis berubah menjadi *drawer* geser di bawah `1040px`, dan tabel data (`DataTable`) otomatis berubah menjadi daftar kartu bertumpuk.
 - **Ikon Konsisten (`lucide-react`)**: Seluruh ikon dikelola terpusat di `src/components/Icon.jsx` dengan gaya garis bersih seragam ala shadcn/ui.
 - **Komponen Interaktif Seragam**:
   - Dialog modal aksesibel (`src/components/Modal.jsx`) dengan *focus trap*, dukungan tombol `Escape`, serta klik area luar untuk menutup.
@@ -101,9 +101,9 @@ Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk meng
    - Menampilkan 5 kartu ringkasan *funnel* per tahap pipeline (jumlah prospek & total potensi nilai `Rp`) serta seluruh 5 panel grafik analitik yang terhubung dengan filter Layanan & Periode global.
 
 8. **Keuangan (`Keuangan` — `FinancePage.jsx`)**
-   - 3 kotak ringkasan finansial: **Pendapatan Lunas**, **Menunggu Pembayaran**, dan **Total Faktur**.
-   - Tabel riwayat faktur dengan metode pembayaran (`QRIS`, `Transfer`, `Debit`, `Tunai`, `Kartu Kredit`) dan filter status (`Semua`, `Lunas`, `Menunggu`).
-   - Klik faktur untuk membuka modal rincian transaksi dan tombol **Tandai sebagai lunas** bagi faktur berstatus `Menunggu`.
+   - Ringkasan **Menunggu Pembayaran**, **Pendapatan Lunas**, dan **Total Faktur**, lengkap dengan porsi lunas per tanggal.
+   - Kartu metode pembayaran yang dapat diklik, serta filter layanan, metode, tanggal, dan pencarian nomor faktur/pasien.
+   - Daftar faktur dengan tab status (`Semua`, `Lunas`, `Menunggu`) dan panel rincian di sampingnya (modal di layar kecil), termasuk tombol **Tandai lunas** bagi faktur berstatus `Menunggu`.
 
 9. **Tim & Dokter (`Tim` — `TeamPage.jsx`)**
    - Direktori agen layanan pasien & tim medis (*Kelsey*, *Marsha*, *dr. Intan*, *drg. Arif*, *dr. Nisa*) beserta peran, bagian, email, dan beban aktif.
@@ -123,7 +123,7 @@ Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk meng
 | ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) **React & React DOM** | `19.1.1` | Framework UI & manajemen state komponen |
 | ![Vite](https://img.shields.io/badge/Vite-20232A?style=flat-square&logo=vite&logoColor=646CFF) **Vite** | `^6.4.1` | Build tool & server pengembangan cepat |
 | ![Lucide React](https://img.shields.io/badge/Lucide_React-20232A?style=flat-square&logo=lucide&logoColor=F56565) **lucide-react** | `^1.88.0` | Library ikon vektor konsisten (`src/components/Icon.jsx`) |
-| ![Native CSS](https://img.shields.io/badge/CSS-20232A?style=flat-square&logo=css&logoColor=38BDF8) **Native CSS** | `ES / CSS3` | Styling full-screen dark theme (`src/styles/main.css`) dengan CSS Custom Properties, Grid & Flexbox |
+| ![Native CSS](https://img.shields.io/badge/CSS-20232A?style=flat-square&logo=css&logoColor=38BDF8) **Native CSS** | `ES / CSS3` | Styling tema navy & lime (`src/styles/`) dengan CSS Custom Properties, Grid & Flexbox |
 | ![JavaScript](https://img.shields.io/badge/JavaScript-20232A?style=flat-square&logo=javascript&logoColor=F7DF1E) **ES Modules & localStorage** | `ESM` | Persistensi data lokal (`useLocalStorage`) tanpa backend eksternal |
 
 ---
@@ -147,6 +147,7 @@ Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk meng
     │   ├── Charts.jsx          # Komponen SVG Spark, Mini, Heat, Leads, Donut & Reasons
     │   ├── DataTable.jsx       # Tabel responsif (auto-card di mobile) & StatusPill
     │   ├── Icon.jsx            # Registry ikon terpusat berbasis lucide-react
+    │   ├── Initials.jsx        # Avatar inisial pasien
     │   └── Modal.jsx           # Dialog aksesibel (360°, grafik, form & notifikasi)
     ├── data/
     │   └── mockData.js         # Data awal & konfigurasi navigasi, layanan, tim & CRM
@@ -164,7 +165,10 @@ Aplikasi **Dasbor Admin & CRM Klinik** berbasis **React 19 + Vite 6** untuk meng
     │   ├── SettingsPage.jsx    # Halaman Pengaturan & Reset Demo
     │   └── TeamPage.jsx        # Halaman Direktori Tim & Dokter
     ├── styles/
-    │   └── main.css            # Desain full-screen dark theme (#202020) & responsif
+    │   ├── main.css            # Gaya dasar komponen & responsif
+    │   ├── shell.css           # Token desain, header, navigasi & drawer
+    │   ├── theme.css           # Kartu gelap, panel putih & warna grafik
+    │   └── finance.css         # Tata letak halaman Keuangan
     └── utils/
         └── format.js           # Helper format angka, persentase & Rupiah (IDR)
 ```
