@@ -1,0 +1,538 @@
+/* Visual language: dark navy cards, white sheets, neon lime accent. Loaded after main.css. */
+
+/* ==================== DARK CARDS ==================== */
+.metric,
+.panel,
+.service,
+.financeBox,
+.funnelStatCard,
+.crmToolbar {
+  background: var(--card);
+  border: 1px solid #ffffff0f;
+  border-radius: var(--radius-card);
+}
+
+.metricFoot strong,
+.financeBox strong,
+.funnelStatCard strong {
+  font-weight: 400;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricFoot strong {
+  font-size: clamp(24px, 2.3vw, 34px);
+}
+
+.metric0 {
+  background: var(--lime);
+  border-color: transparent;
+}
+
+.metric0 .metricFoot strong,
+.metric0 .metricTop {
+  color: var(--lime-ink);
+}
+
+.metric0 .metricTop i {
+  background: var(--lime-ink);
+  color: var(--lime);
+}
+
+.metric0 .metricFoot small,
+.metric0 .metricFoot small b,
+.metric0 .metricFoot small svg {
+  color: #24400a;
+}
+
+.m0 i {
+  background: #10180a33;
+}
+
+.m0 i:nth-child(4) {
+  background: var(--lime-ink);
+}
+
+.metricFoot small svg {
+  color: var(--lime);
+}
+
+.pill,
+.primary,
+.secondary,
+.filterChip,
+.stageChip {
+  height: 40px;
+  font-size: 13px;
+}
+
+.pill {
+  background: #ffffff08;
+  border-color: #ffffff1a;
+}
+
+.limepill {
+  background: var(--lime);
+  border-color: transparent;
+}
+
+.pillIcon {
+  width: 32px;
+  height: 32px;
+}
+
+.primary,
+.limepill,
+.filterChip.active,
+.stageChip.active {
+  font-weight: 500;
+}
+
+/* ==================== CHARTS ==================== */
+.c0 { background: #2c3240; }
+.c1 { background: #3b5a24; }
+.c2 { background: #64a312; }
+.c3 { background: #96ff05; }
+
+.leadbar {
+  background: repeating-linear-gradient(131deg, #2c3240 0 3px, #5a6274 3px 5px);
+}
+
+.leadbar.lit {
+  background: repeating-linear-gradient(131deg, #96ff05 0 5px, #83e200 5px 8px);
+}
+
+.valuebubble {
+  background: #10131df2;
+}
+
+.boost {
+  background: #3c3c46;
+}
+
+.donut span {
+  background: #2b2b35;
+}
+
+.reasonbar {
+  background: repeating-linear-gradient(132deg, #2c3240 0 3px, #5a6274 3px 5px);
+}
+
+.reasonbar.solid {
+  background: repeating-linear-gradient(132deg, #96ff05 0 5px, #83e200 5px 8px);
+}
+
+.reasontip {
+  background: #10131d;
+}
+
+/* ==================== WHITE SHEETS ==================== */
+.tablePanel,
+.crmStrip,
+.kanbanBoard {
+  background: var(--sheet);
+  border: 0;
+  border-radius: var(--radius-sheet);
+  color: var(--sheet-ink);
+}
+
+.tablePanel :focus-visible,
+.crmStrip :focus-visible,
+.kanbanBoard :focus-visible {
+  outline-color: #3f7a00;
+}
+
+.tablePanel h2 {
+  font-weight: 450;
+}
+
+.sectionSub,
+.tablePanel .sectionSub,
+.tablePanel .emptyState,
+.tablePanel th,
+.resetBox p,
+.taskContent small {
+  color: var(--sheet-muted);
+}
+
+.tablePanel td,
+.tablePanel th {
+  border-color: var(--sheet-line);
+}
+
+.tablePanel td {
+  font-variant-numeric: tabular-nums;
+}
+
+.tablePanel tbody tr:hover {
+  background: var(--sheet-soft);
+}
+
+.tablePanel .rowlink,
+.tablePanel .rowlink:hover {
+  color: var(--sheet-ink);
+  font-weight: 500;
+}
+
+.tablePanel .rowlink {
+  min-height: 32px;
+}
+
+.tablePanel .filterChip,
+.tablePanel .inlineSearchWrap {
+  height: 40px;
+  background: var(--sheet-soft);
+  border-color: transparent;
+  color: #3a3d4a;
+}
+
+.tablePanel .filterChip:hover {
+  background: #e3e5ec;
+  color: #000;
+}
+
+.tablePanel .filterChip.active {
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.tablePanel .inlineSearchWrap:focus-within {
+  border-color: #3f7a00;
+  color: var(--sheet-ink);
+}
+
+.tablePanel .inlineSearch {
+  color: var(--sheet-ink);
+}
+
+.tablePanel .inlineSearch::placeholder {
+  color: var(--sheet-muted);
+}
+
+/* Status badges on white */
+.tablePanel .status,
+.sheet .status {
+  background: #e6f8cf;
+  color: #2c5600;
+}
+
+.tablePanel .status.pending,
+.sheet .status.pending {
+  background: #fdeecb;
+  color: #744a00;
+}
+
+.tablePanel .status.highlight {
+  background: var(--sheet-ink);
+  color: #fff;
+}
+
+.taskRow,
+.taskRow:hover {
+  background: var(--sheet-soft);
+  border-color: transparent;
+  border-radius: 18px;
+}
+
+.taskRow:hover {
+  background: #e8eaf0;
+}
+
+.taskContent p {
+  color: #3a3d4a;
+}
+
+.taskRow.isDone {
+  opacity: 0.75;
+}
+
+.channelTag {
+  background: #fff;
+  color: #3a3d4a;
+}
+
+.taskCheckWrap {
+  width: 32px;
+  height: 32px;
+  margin: -6px;
+}
+
+.taskCheckWrap input {
+  background: #fff;
+  border-color: #858a99;
+}
+
+.prefs {
+  max-width: 680px;
+}
+
+.prefs input,
+.prefs input:hover {
+  background: var(--sheet-soft);
+  border-color: #c9ccd6;
+  color: var(--sheet-ink);
+}
+
+.prefs input:focus {
+  border-color: #3f7a00;
+}
+
+.prefs .switchrow,
+.resetBox {
+  border-color: var(--sheet-line);
+}
+
+.prefs input[type="checkbox"] {
+  background: #858a99;
+  border-color: transparent;
+}
+
+.prefs input[type="checkbox"]::after {
+  background: #fff;
+}
+
+.tablePanel .secondary.dangerBtn {
+  background: #fdeceb;
+  border-color: #f3c4c1;
+  color: #9c1f18;
+}
+
+.tablePanel .secondary.dangerBtn:not(:disabled):hover {
+  background: #fadad7;
+  color: #7d130d;
+}
+
+/* Dashboard strip: white sheet holding one dark detail card */
+.crmStrip {
+  gap: 10px;
+  padding: 10px;
+}
+
+.stripCard {
+  border: 0;
+  background: none;
+  border-radius: 20px;
+}
+
+.stripCard + .stripCard {
+  background: var(--surface-2);
+  color: #fff;
+}
+
+.stripHead h3 {
+  font-size: 17px;
+  font-weight: 450;
+}
+
+.stripCard:first-child .stripHead p,
+.stripCard:first-child .funnelChip span {
+  color: var(--sheet-muted);
+}
+
+.stripCard:first-child .stripHead p strong,
+.stripCard:first-child .funnelChip b {
+  color: var(--sheet-ink);
+}
+
+.stripCard:first-child .secondary {
+  background: var(--sheet-ink);
+  color: #fff;
+}
+
+.funnelMini {
+  flex: 1;
+}
+
+.funnelChip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: space-between;
+  gap: 10px 8px;
+  padding: 14px;
+  border-radius: 18px;
+}
+
+.funnelChip b {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.funnelChip,
+.funnelChip:hover {
+  min-height: 44px;
+  background: var(--sheet-soft);
+  border-color: transparent;
+}
+
+.funnelChip:hover {
+  background: #e3e5ec;
+}
+
+.quickTaskRow {
+  min-height: 44px;
+  background: var(--surface-control);
+}
+
+.quickTaskMeta {
+  color: var(--muted);
+}
+
+/* ==================== PIPELINE ==================== */
+.kanbanBoard {
+  padding: 12px;
+  gap: 10px;
+}
+
+.kanbanCol,
+.kanbanCol.dragOver {
+  background: var(--sheet-soft);
+  border-color: transparent;
+}
+
+.kanbanCol.dragOver {
+  background: #e4f8c8;
+  border-color: #5fae00;
+}
+
+.kanbanColHead {
+  border-color: #d9dce4;
+}
+
+.kanbanColHead small,
+.kanbanEmpty {
+  color: var(--sheet-muted);
+}
+
+.countBadge {
+  background: var(--sheet-ink);
+  color: #fff;
+}
+
+.dealCard {
+  background: var(--card);
+  border-radius: 18px;
+}
+
+.dealBodyBtn strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.dealId,
+.dealAgent {
+  color: var(--muted);
+}
+
+.stageSelect {
+  height: 32px;
+  background-color: #3c3c46;
+}
+
+/* ==================== MODAL ==================== */
+.dialog {
+  background: #22222c;
+  border-radius: var(--radius-card);
+}
+
+.dialog h2 {
+  font-weight: 400;
+}
+
+.toast {
+  font-weight: 500;
+}
+
+/* ==================== MOBILE ==================== */
+@media (max-width: 640px) {
+  .pill,
+  .primary,
+  .secondary,
+  .filterChip,
+  .stageChip,
+  .tablePanel .filterChip,
+  .tablePanel .inlineSearchWrap,
+  .stageSelect,
+  .modalAction,
+  .reply .primary,
+  .apptform .primary {
+    height: 44px;
+  }
+
+  .more {
+    width: 44px;
+    height: 44px;
+    margin-block: -7px;
+  }
+
+  .dialog .circle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .popup button {
+    min-height: 44px;
+  }
+
+  .prefs input:not([type="checkbox"]),
+  .apptform input,
+  .apptform select,
+  .reply input,
+  .inlineSearch {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .tablePanel tbody tr,
+  .tablePanel tbody tr:hover {
+    background: var(--sheet-soft);
+    border-color: transparent;
+  }
+
+  .tablePanel tbody td::before {
+    color: var(--sheet-muted);
+  }
+
+  .tablePanel tbody td:first-child {
+    border-color: #d9dce4;
+  }
+
+  .tablePanel .rowlink {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1180px) {
+  .funnelMini {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .tablePanel table {
+    font-size: 13px;
+  }
+
+  .tablePanel td,
+  .tablePanel th {
+    padding-inline: 6px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1180px) {
+  .funnelCards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 740px) {
+  .funnelCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .funnelStatCard {
+    padding: 16px;
+  }
+}

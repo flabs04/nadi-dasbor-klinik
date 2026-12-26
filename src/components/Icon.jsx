@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BarChart3,
@@ -71,6 +72,7 @@ const ICON_MAP = {
   plus: Plus,
   file: FileText,
   tag: Tag,
+  arrowLeft: ArrowLeft,
   arrowRight: ArrowRight,
   arrowUpRight: ArrowUpRight,
   reset: RotateCcw,

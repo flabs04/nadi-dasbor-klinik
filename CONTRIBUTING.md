@@ -26,7 +26,7 @@ Terima kasih telah tertarik mengembangkan **Nadi Clinic CRM**! Dokumen ini menje
 - **Ikon**: Gunakan `src/components/Icon.jsx` (`lucide-react`). Hindari menambahkan SVG ikon manual bila sudah tersedia di `lucide-react`.
 - **Bahasa UI**: Gunakan bahasa Indonesia yang natural dan konsisten untuk label antarmuka pengguna; gunakan JSDoc ringkas pada fungsi/komponen baru.
 - **Desain Full-Screen & Responsif**:
-  - Warna latar utama adalah `#202020`, aksen utama `#dcfc81` (`--lime`), dan sekunder `#9981fb` (`--pur`).
+  - Warna latar utama adalah `#0b0e17` (`--bg`), aksen utama `#96ff05` (`--lime`), dan panel terang `#ffffff` (`--sheet`). Token desain ada di `src/styles/shell.css`.
   - Pastikan tidak ada `horizontal overflow` (`scrollWidth <= clientWidth`) di desktop (`1920px`, `1440px`, `1280px`), tablet (`768px`), maupun mobile (`375px`).
 
 ---
